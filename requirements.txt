@@ -1,0 +1,15 @@
+torch>=2.2
+numpy
+pillow
+pyyaml
+click
+tqdm
+requests
+# Synthetic experiment only
+matplotlib
+# Text-to-image models only
+diffusers>=0.32
+transformers
+accelerate
+sentencepiece
+protobuf

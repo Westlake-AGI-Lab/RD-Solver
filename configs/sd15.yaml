@@ -1,0 +1,43 @@
+name: sd15
+num_pairs: 5000
+prompts: assets/prompts/coco_train2014_5k.jsonl
+
+model:
+  type: sd
+  path: stable-diffusion-v1-5/stable-diffusion-v1-5
+  guidance: 7.5
+  grad_checkpoint: true
+
+teacher:
+  solver: ipndm
+  order: 2
+  steps: 50
+  schedule: discrete
+  rho: 1
+
+solver:
+  history: 2                # null keeps all cached evaluations
+  afs: false
+  gamma_range: [1.0e-5, 1.0e-1]
+  schedule: discrete
+  rho: 1
+
+loss:
+  space: l2
+
+train:
+  batch_size: 16            # over all GPUs, 2 per GPU on 8 GPUs
+  backward_passes: 20000
+  accumulate: 1
+  lr: 5.0e-3
+  weight_decay: 0.0
+  warmup: 0.1               # fraction of training
+  max_grad_norm: 1.0
+  save_every: 2000
+
+per_nfe:                    # two evaluations per step with classifier-free guidance
+  12: {solver: {history: null}}
+  16: {solver: {history: 3}, teacher: {steps: 75}}
+  20:
+    teacher: {solver: heun, schedule: polynomial, rho: 7}
+    solver: {schedule: polynomial, rho: 7}

@@ -1,0 +1,37 @@
+name: lsun_bedroom
+num_pairs: 20000
+
+model:
+  type: ldm
+  path: https://ommer-lab.com/files/latent-diffusion/lsun_bedrooms.zip
+
+teacher:
+  solver: ipndm
+  order: 3
+  steps: 35
+  schedule: discrete
+  rho: 1
+
+solver:
+  history: 3
+  afs: true
+  gamma_range: [1.0e-5, 1.0e-1]
+  schedule: discrete
+  rho: 1
+
+loss:
+  space: l2
+
+train:
+  batch_size: 4             # over all GPUs
+  backward_passes: 20000
+  accumulate: 1
+  lr: 5.0e-3
+  weight_decay: 0.0
+  warmup: 0.1               # fraction of training
+  max_grad_norm: 1.0
+  save_every: 2000
+
+per_nfe:
+  5: {teacher: {order: 4}}
+  9: {teacher: {order: 4}}

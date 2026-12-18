@@ -1,0 +1,33 @@
+name: afhqv2
+num_pairs: 20000
+
+model:
+  type: edm
+  path: https://nvlabs-fi-cdn.nvidia.com/edm/pretrained/edm-afhqv2-64x64-uncond-vp.pkl
+
+teacher:
+  solver: ipndm
+  order: 4
+  steps: 35
+  schedule: polynomial
+  rho: 7
+
+solver:
+  history: 3
+  afs: true
+  gamma_range: [1.0e-5, 1.0e-1]
+  schedule: polynomial
+  rho: 7
+
+loss:
+  space: inception
+
+train:
+  batch_size: 16            # over all GPUs
+  backward_passes: 20000
+  accumulate: 1
+  lr: 5.0e-3
+  weight_decay: 0.0
+  warmup: 0.1               # fraction of training
+  max_grad_norm: 1.0
+  save_every: 2000
